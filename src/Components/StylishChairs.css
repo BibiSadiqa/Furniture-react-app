@@ -1,0 +1,51 @@
+.stylish-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 60px;
+  
+  background-color: white;
+}
+
+.stylish-text {
+  max-width: 50%;
+}
+
+.stylish-text h2 {
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.stylish-text p {
+  font-size: 16px;
+  color: #555;
+  margin-bottom: 30px;
+  line-height: 1.6;
+}
+
+.view-more {
+  padding: 10px 20px;
+  font-size: 16px;
+  border: 1px solid #000;
+  background-color: black;
+  cursor: pointer;
+  color: white;
+  transition: background 0.3s ease;
+}
+
+.view-more span {
+  margin-left: 10px;
+}
+
+.view-more:hover {
+  background-color: #000;
+  color: #fff;
+}
+
+.stylish-image img {
+  width: 400px;
+  height: auto;
+  border-radius: 5px;
+  margin-right:100px;
+}

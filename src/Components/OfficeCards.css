@@ -1,0 +1,49 @@
+.office-wrapper {
+  font-family: sans-serif;
+  text-align: center;
+  padding: 40px;
+  background-color: white;
+  margin-top: 50px;
+}
+
+.office-images {
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  margin-bottom: 60px;
+  flex-wrap: wrap;
+}
+
+.image-section img {
+  width: 150%;
+  max-width: 400px;
+  height: auto;
+  display: block;
+  margin: 0 auto 15px;
+  border: 3px solid transparent;
+}
+
+.image-section.active img {
+  
+}
+
+.image-section .date {
+  font-size: 12px;
+  color: #777;
+  margin: 5px 0;
+}
+
+.image-section h3 {
+  font-size: 16px;
+  font-weight: bold;
+  margin: 8px 0;
+}
+
+.image-section a {
+  color: #0095ff;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+
+    

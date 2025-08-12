@@ -1,0 +1,32 @@
+.product-card {
+  text-align: center;
+}
+
+.product-card img {
+  width: 90%;
+  height: 250px;
+  object-fit: cover;
+  margin-bottom: 10px;
+}
+
+.product-card h4 {
+  font-weight: bold;
+  font-size: 20px;
+  margin-bottom: 5px;
+
+}
+
+
+
+.product-card .price {
+  font-weight: 600;
+}
+.clickable-image {
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.clickable-image:hover {
+  transform: scale(1.05);
+}
+

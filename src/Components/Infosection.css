@@ -1,0 +1,63 @@
+.info-section {
+  font-family: 'Arial', sans-serif;
+}
+
+/* Banner Style */
+.banner {
+  background-color: #cac9c6ff;
+  padding: 40px 20px;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.banner p {
+  font-size: 20px;
+}
+
+.banner strong {
+  font-weight: 700;
+}
+
+.banner-btn {
+  padding: 10px 20px;
+  border: 1px solid black;
+  background: black;
+  cursor: pointer;
+  color: white;
+  font-size: 14px;
+}
+
+/* Features Style */
+.features {
+  display: flex;
+  justify-content: space-around;
+  text-align: center;
+  padding: 40px 20px;
+  flex-wrap: wrap;
+  margin-top: 60px;
+  gap: 30px;
+}
+
+.feature {
+  max-width: 200px;
+}
+
+.icon {
+  font-size: 24px;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.feature h4 {
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.feature p {
+  font-size: 14px;
+  color: #555;
+}

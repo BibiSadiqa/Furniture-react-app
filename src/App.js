@@ -1,76 +1,47 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import HeroSection from './Components/HeroSection';
+import ProductHighlights from './Components/ProductHighlights';
+import StylishChairs from './Components/StylishChairs';
+import TableSection from './Components/TableSection';
+import Stylishlamp from './Components/Stylishlamp';
+import Infosection from './Components/Infosection';
+import OfficeCards from './Components/OfficeCards';
+import TestimonialAndFooter from './Components/TestimonialAndFooter';
+import Footer from './Components/Footer';
+import ShopPage from './Components/ShopPage';
+import Addtocart from './Components/Addtocart';
+//import Navbar from './Components/Navbar';
 
-const API = 'http://localhost:5000/api/books';
+function HomePage() {
+  return (
+    <>
+      <HeroSection />
+      <ProductHighlights />
+      <StylishChairs />
+      <TableSection />
+      <Stylishlamp />
+      <Infosection />
+      <OfficeCards />
+      <TestimonialAndFooter />
+      <Footer />
+      
+    </>
+  );
+}
 
 function App() {
-  const [books, setBooks] = useState([]);
-  const [form, setForm] = useState({ title: '', author: '', description: '', _id: null });
-
-  const fetchBooks = async () => {
-    const res = await fetch(API);
-    const data = await res.json();
-    setBooks(data);
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    const method = form._id ? 'PUT' : 'POST';
-    const url = form._id ? `${API}/${form._id}` : API;
-
-    await fetch(url, {
-      method,
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(form),
-    });
-
-    setForm({ title: '', author: '', description: '', _id: null });
-    fetchBooks();
-  };
-
-  const handleDelete = async (id) => {
-    await fetch(`${API}/${id}`, { method: 'DELETE' });
-    fetchBooks();
-  };
-
-  const handleEdit = (book) => {
-    setForm(book);
-  };
-
-  useEffect(() => { fetchBooks(); }, []);
-
   return (
-    <div style={{ padding: 20 }}>
-      <h1>Book CRUD</h1>
-
-      <form onSubmit={handleSubmit}>
-        <input
-          placeholder="Title"
-          value={form.title}
-          onChange={(e) => setForm({ ...form, title: e.target.value })}
-        />
-        <input
-          placeholder="Author"
-          value={form.author}
-          onChange={(e) => setForm({ ...form, author: e.target.value })}
-        />
-        <input
-          placeholder="Description"
-          value={form.description}
-          onChange={(e) => setForm({ ...form, description: e.target.value })}
-        />
-        <button type="submit">{form._id ? 'Update' : 'Add'}</button>
-      </form>
-
-      <ul>
-        {books.map(book => (
-          <li key={book._id}>
-            <strong>{book.title}</strong> by {book.author} - {book.description}
-            <button onClick={() => handleEdit(book)}>Edit</button>
-            <button onClick={() => handleDelete(book._id)}>Delete</button>
-          </li>
-        ))}
-      </ul>
-    </div>
+    <Router>
+      
+      <Routes>
+        
+        <Route path="/" element={<HomePage />} />
+        <Route path="/shop" element={<ShopPage />} />
+        <Route path="/" element={<ShopPage />} />
+        <Route path="/product/:id" element={<Addtocart />} />
+      </Routes>
+    </Router>
   );
 }
 
